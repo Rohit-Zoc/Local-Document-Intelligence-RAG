@@ -1,0 +1,191 @@
+
+--- PAGE 1 ---
+
+1. How do you create a Controller? Illustrate with an Example. Describe the process of
+rendering HTML with Razor with scenario.(long)
+In ASP .NET MVC, a Controller is a class that handles user requests, processes data using models,
+and returns a response (usually a view). Controllers must inherit from the Controller base class.
+**Steps to Create a Controller  . In the project, right-click the *Controllers* folder. 2. Select
+Add to Controller. 3. Choose MVC Controller – Empty. 4. Give it a name ending with *Controller*
+(e.g. HomeController). 5. MVC automatically creates the class. Example
+using Microsoft.AspNetCore.Mvc   public class HomeController : Controller   {    public
+IActionResult Index()    {    return View();    }     public IActionResult About()   {   ViewBag.Message
+= "This is the About page.";   return View();   }   }
+. Procedure of Rendering HTML with Razor (with Scenario)
+Razor is a view engine used in ASP .NET to generate dynamic HTML using C# inside `.cshtml` files.
+*Steps to Render HTML Using Razor   1.Create a View inside the Views folder (e.g. Index.cshtml).
+2.Razor syntax uses @ to embed C#.   3.Controller passes data to View using: (ViewBag /
+ViewData), (Model (strongly typed).)    4.Razor generates HTML on the server and sends it to the
+browser.
+*Scenario Example* **: A controller wants to display a list of products on a page
+*Controller*
+public IActionResult Products()   {      List<string> items = new List<string>() { "Laptop", "Mouse",
+"Keyboard" };        return View(items);       // Passing data as Model    }
+*View (Products.cshtml)*
+@model List<string>    <h2>Product List</h2>    <ul>    @foreach (var item in Model)
+{    <li>@item</li>    }    </ul>
+*Explanation --The controller passes the list to the view.  --Razor loops through the model and
+renders HTML <li> elements.  --Final output displayed in the browser is the fully formatted
+HTML page.
+
+
+
+--- PAGE 2 ---
+
+***2. Explain the uses of cookies. What types of vulnerabilities can occur in web application?***
+Show the case of Cross-site Scripting attack. (long)
+**Uses of Cookies:  Cookies are small pieces of data stored on the client’s browser. They are
+used for:   1. Session Management:  Store login sessions, user IDs, shopping cart items.
+2. Personalization: Save user preferences (theme, language, layout). 3. Tracking and Analytics:
+Track user behavior, page visits, advertising metrics.  4. Security Features: Used for CSRF tokens,
+multi-factor auth information, rate limiting.
+**Types of Vulnerabilities in Web Applications:  Common web vulnerabilities include:
+1.Cross-Site Scripting (XSS)  2. SQL Injection (SQLi)  3. Cross-Site Request Forgery (CSRF)
+4. Broken Authentication & Session Hijacking 5. Insecure Direct Object References (IDOR)
+6. Server-Side Request Forgery (SSRF)  7. Security Misconfiguration 8. Unvalidated Redirects and
+Forwards
+**. Case of Cross-Site Scripting (XSS) Attack: XSS occurs when a web app displays user-submitted
+data without validation, allowing attackers to inject malicious JavaScript into a page viewed by
+other users. #Scenario (Example) A website has a comment box that displays comments like
+this:     <p>User comment: <?php echo $_GET["msg"]; ?></p>
+An attacker enters:  <script>alert('Hacked!');</script>
+***What Happens: * The script is stored or reflected on the page. * When another user visits the***
+page, the JavaScript executes in their browser. * Attacker can: -Steal cookies, - Hijack user
+sessions, -Redirect users, -Inject phishing forms
+*Final Result*: The attacker gains access to another user’s session or performs actions on their
+behalf.
+3. Write a program to validate the form that takes input user name, password and phone number
+using JQuery. All fields must be non-empty and phone number must contain exactly 10 digits. (short)
+<!DOCTYPE html>  <html>  <head>  <title>Form Validation</title>  <script src=" "></script>
+<script>   $(document).ready(function () {    $("#submitBtn").click(function (e) {
+e.preventDefault();      let name = $("#username").val().trim();    let pass = $("#password").val()
+.trim();    let phone = $("#phone").val().trim();       // Check empty fields  if (name === "" || pass
+=== "" || phone === "") {    alert("All fields are required!");   return false;  }   // Phone number
+must be exactly 10 digits   if (!/^\d{10}$/.test(phone)) {  alert("Phone number must be exactly
+10 digits!");  return false;  }  alert("Form Submitted Successfully!");  });  });  </script>  </head>
+<body>  <form>  <label>User Name:</label>  <input type="text" id="username"><br><br>
+
+
+--- PAGE 3 ---
+
+<label>Password:</label>  <input type="password" id="password"><br><br>  <label>Phone
+Number:</label>  <input type="text" id="phone"><br><br>   <button id="submitBtn">Submit
+</button>    </form>  </body>  </html>
+
+4. Differentiate between struct and enum. Why do we need to handle the exception? Illustrate with an
+example with your own customized exception. (long)
+**Difference Between struct and enum
+Struct: | Used to create a *custom data type that can hold multiple variables of different types.|Can
+contain fields, methods, constructors, properties, etc| Stores data. | Value type but can hold complex
+grouped data. | Example: `struct Student { ... }`
+Enum : | Used to define a set of named constant values. | Cannot contain methods or variables (except
+in advanced C#).  | Represents fixed constant values. | Value type used to improve code readability.
+| Example: `enum Days {Sun, Mon, Tue}`                         |
+**Why Do We Need to Handle Exceptions?.-->Exception handling is needed because:
+1. To prevent the program from crashing suddenly. 2. To display user-friendly error messages.
+3. To allow the program to recover and continue running. 4. To detect and handle unexpected conditions
+(e.g., wrong input, file missing).
+**Custom Exception Example Program Demonstrating Custom Exception in C#.
+using System;   class InvalidAgeException : Exception   {   public InvalidAgeException(string msg) :
+base(msg) { }    }     class Test   {    static void Main()     {   try  {    int age = 15;   if (age < 18)  throw new
+InvalidAgeException("Age must be 18 or above to register!");   Console.WriteLine("Registered
+Successfully!");   }   catch (InvalidAgeException ex)   {    Console.WriteLine("Custom Exception Caught: " +
+ex.Message);   }   }   }
+
+
+
+--- PAGE 4 ---
+
+1. .NET Fundamentals & CLR
+.NET Framework / Core: This is the entire development platform. It consists of the Common
+Language Runtime (CLR), which executes the code, and a vast Base Class Library (BCL), which
+provides pre-written functionality (like file I/O, networking, collections).
+CLR (Common Language Runtime): The heart of .NET. It manages code execution, controls
+memory allocation/deallocation, runs the Garbage Collector (GC), and compiles MSIL into native
+code using the Just-In-Time (JIT) Compiler.
+CTS (Common Type System): Ensures language interoperability by defining a set of standard
+data types. For example, the C# int and Visual Basic's Integer are both mapped to the same CTS
+type.
+CLS (Common Language Specification): A subset of CTS that defines the minimum rules and
+features languages must support to interact with each other within .NET.
+Assembly: The smallest deployable unit (a file, either a DLL or EXE). It contains the code in an
+intermediate format (MSIL) plus metadata (information about the code, version, and
+dependencies).
+Boxing/Unboxing: Deals with the conversion between types. Boxing: The process of converting a
+Value Type (like an int, stored on the stack) into a Reference Type (object, stored on the heap).
+Unboxing: The reverse process, converting the reference back into a value type. This requires an
+explicit cast and is slower than boxing.
+2. C# Essentials & Async
+Value Types vs. Reference Types: Value Types (int, struct): Holds the data directly. Variables are
+copied when passed to a method. Reference Types (class, string): Holds a memory address
+(reference) to the data. Only the address is copied when passed, meaning both variables point
+to the same data.
+Polymorphism (Many Forms): A core OOP concept. Overloading: Multiple methods with the
+same name but different parameter signatures (compile-time). Overriding: A derived class
+provides a specific implementation for a method that is already defined in its base class
+(runtime, uses virtual/override keywords).
+Interface vs. Abstract Class: Interface: Defines a contract (what methods/properties must exist).
+Cannot provide implementation detail. A class can implement multiple interfaces. Abstract
+Class: Defines a partial implementation. Cannot be instantiated. A class can only inherit from
+one abstract class.
+
+
+--- PAGE 5 ---
+
+LINQ (Language Integrated Query): A uniform syntax for querying data from various sources
+(arrays, collections, databases). It allows you to write C# code that translates into efficient data
+queries, like generating SQL commands.
+Async/Await: Used for Non-Blocking I/O operations (like accessing a database, calling a web
+service, or reading a large file). When an await keyword is hit, the thread is freed up to do other
+work instead of waiting idle. When the task is done, the execution resumes after await. This
+improves scalability by minimizing thread usage.
+3. ASP .NET Core MVC Architecture
+Middleware: Components configured in the application startup that form a pipeline to handle
+HTTP requests. Each component can decide to pass the request to the next component or short-
+circuit the pipeline (e.g., a static files middleware handles an image request and stops the
+pipeline).
+MVC Pattern: A design pattern separating concerns. Controller: Receives the request, processes
+input, interacts with the model, and selects the view to render. Model: Contains the data logic,
+business rules, and state. View: Uses HTML and Razor syntax to render the final output/user
+interface.
+Routing: The mechanism that maps a URL to a specific method (Action) within a Controller. The
+default template is typically /{controller}/{action}/{id?} (where id? is optional).
+Razor Syntax: The templating engine that allows you to embed C# code blocks and expressions
+within HTML to dynamically generate content in your Views.
+Partial View: A reusable snippet of View content that doesn't have its own Controller or layout
+page. Used for modular UI elements like menus or sidebars.
+4. State Management & Data Access
+Client State: Information stored on the user's side (browser). Cookies: Small, sent with every
+HTTP request. Often used to store a session ID or user preferences.
+Server State: Information stored on the web server, tied to a specific user's interaction. Session:
+Stores user-specific data on the server. The client only stores a Session ID cookie. Data is lost
+when the session times out. TempData: Specialized server state. Its data only persists from one
+request to the next (e.g., from a POST action to a subsequent GET redirect) and is then
+automatically cleared. Used to display messages after a form submission.
+Data Transfer (ViewBag vs. ViewData): Both pass data from a Controller to a View within a single
+request. ViewBag: A dynamic property. You access members directly (e.g., ViewBag.Message).
+
+
+--- PAGE 6 ---
+
+No compile-time check. ViewData: A dictionary (ViewData<string, object>). You access members
+using string keys (e.g., ViewData["Message"]). Requires casting when retrieving complex types.
+5. Web API & Security
+REST API (Representational State Transfer): An architectural style for networked applications. It
+must be Stateless (the server doesn't store client context between requests) and use standard
+HTTP methods to perform CRUD (Create, Read, Update, Delete) operations on resources,
+typically exchanging JSON data.
+HTTP Methods: Define the intended action on a resource. GET: Retrieve data. Should be safe (no
+side effects) and idempotent (running it multiple times changes nothing). POST: Submit data to
+be processed/created. Not idempotent. PUT: Completely replace a resource with a new version.
+Idempotent. DELETE: Remove a resource. Idempotent.
+Authentication vs. Authorization: Authentication: Verifying identity (who you are), typically via
+username/password or token. Authorization: Verifying access (what you can do), determining
+permissions after identity is confirmed.
+Security Threats: SQL Injection: Inserting malicious SQL commands into input fields. Prevented
+by using parameterized queries which separate the SQL command structure from user input.
+XSS (Cross-Site Scripting): Injecting malicious client-side script (JavaScript) into a web page.
+Prevented by encoding or validating all user-supplied input before rendering it. CSRF (Cross-Site
+Request Forgery): Forcing an authenticated user to submit a forged request without their
+knowledge. Prevented by using an AntiForgeryToken (a secret token checked on the server).
+
